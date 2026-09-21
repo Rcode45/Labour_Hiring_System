@@ -1,0 +1,33 @@
+@model LabourHiringSystem.ViewModels.RegisterViewModel
+
+<h2>Register</h2>
+
+<form asp-action="Register" method="post">
+
+    <div>
+        <label>Name</label>
+        <input asp-for="Name" />
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" />
+    </div>
+
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" type="password" />
+    </div>
+
+    <div>
+        <label>Role</label>
+        <select asp-for="RoleId">
+            <option value="1">Admin</option>
+            <option value="2">Employer</option>
+            <option value="3">Labour</option>
+        </select>
+    </div>
+
+    <button type="submit">Register</button>
+
+</form>
