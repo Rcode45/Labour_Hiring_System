@@ -9,47 +9,127 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = LabourHiringSystem
 build_property.RootNamespace = LabourHiringSystem
-build_property.ProjectDir = D:\use\LabourHiringSystem\LabourHiringSystem\
+build_property.ProjectDir = D:\LabourHiringSystem\LabourHiringSystem\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 8.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = D:\use\LabourHiringSystem\LabourHiringSystem
+build_property.MSBuildProjectDirectory = D:\LabourHiringSystem\LabourHiringSystem
 build_property._RazorSourceGeneratorDebug = 
 
-[D:/use/LabourHiringSystem/LabourHiringSystem/Views/Account/Login.cshtml]
+[D:/LabourHiringSystem/LabourHiringSystem/Views/Account/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxBY2Nlc3NEZW5pZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/Account/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/use/LabourHiringSystem/LabourHiringSystem/Views/Account/Register.cshtml]
+[D:/LabourHiringSystem/LabourHiringSystem/Views/Account/Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxQcm9maWxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/Account/Register.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/use/LabourHiringSystem/LabourHiringSystem/Views/Home/Index.cshtml]
+[D:/LabourHiringSystem/LabourHiringSystem/Views/Admin/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/Admin/Users.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVXNlcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/EmployerProfile/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRW1wbG95ZXJQcm9maWxlXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/EmployerProfile/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRW1wbG95ZXJQcm9maWxlXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/EmployerProfile/Manage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRW1wbG95ZXJQcm9maWxlXE1hbmFnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/use/LabourHiringSystem/LabourHiringSystem/Views/Home/Privacy.cshtml]
+[D:/LabourHiringSystem/LabourHiringSystem/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/use/LabourHiringSystem/LabourHiringSystem/Views/Shared/Error.cshtml]
+[D:/LabourHiringSystem/LabourHiringSystem/Views/JobApplication/AllApplications.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iQXBwbGljYXRpb25cQWxsQXBwbGljYXRpb25zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/JobApplication/ApplicantsForJob.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iQXBwbGljYXRpb25cQXBwbGljYW50c0ZvckpvYi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/JobApplication/Apply.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iQXBwbGljYXRpb25cQXBwbHkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/JobApplication/MyApplications.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iQXBwbGljYXRpb25cTXlBcHBsaWNhdGlvbnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/JobPosting/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iUG9zdGluZ1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/JobPosting/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iUG9zdGluZ1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/JobPosting/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iUG9zdGluZ1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/JobPosting/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iUG9zdGluZ1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/JobPosting/MyJobs.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iUG9zdGluZ1xNeUpvYnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/JobSearch/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSm9iU2VhcmNoXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/LabourProfile/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGFib3VyUHJvZmlsZVxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/LabourProfile/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGFib3VyUHJvZmlsZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/LabourProfile/Manage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGFib3VyUHJvZmlsZVxNYW5hZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/LabourHiringSystem/LabourHiringSystem/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/use/LabourHiringSystem/LabourHiringSystem/Views/Shared/_ValidationScriptsPartial.cshtml]
+[D:/LabourHiringSystem/LabourHiringSystem/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/use/LabourHiringSystem/LabourHiringSystem/Views/_ViewImports.cshtml]
+[D:/LabourHiringSystem/LabourHiringSystem/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/use/LabourHiringSystem/LabourHiringSystem/Views/_ViewStart.cshtml]
+[D:/LabourHiringSystem/LabourHiringSystem/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/use/LabourHiringSystem/LabourHiringSystem/Views/Shared/_Layout.cshtml]
+[D:/LabourHiringSystem/LabourHiringSystem/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-kip3dtaaej

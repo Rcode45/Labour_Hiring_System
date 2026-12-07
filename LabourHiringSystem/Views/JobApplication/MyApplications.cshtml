@@ -1,0 +1,101 @@
+@model IEnumerable<LabourHiringSystem.Models.JobApplication>
+
+@{
+    ViewData["Title"] = "My Applications Tracker";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="bi bi-file-earmark-check-fill text-primary me-2"></i> My Application Status</h2>
+            <p class="text-muted mb-0">Track all job applications you have submitted to employers</p>
+        </div>
+        <a asp-controller="JobSearch" asp-action="Index" class="btn btn-primary shadow-sm">
+            <i class="bi bi-plus-circle me-1"></i> Apply for More Jobs
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="card border-0 shadow-sm text-center py-5 p-4">
+            <i class="bi bi-inbox fs-1 text-muted mb-3"></i>
+            <h5 class="fw-bold">No applications submitted yet</h5>
+            <p class="text-muted">You haven't applied to any job postings yet. Explore open jobs and apply!</p>
+            <div class="mt-2">
+                <a asp-controller="JobSearch" asp-action="Index" class="btn btn-primary rounded-pill px-4">Browse Jobs</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var app in Model)
+            {
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <span class="badge bg-light text-dark border mb-1">Applied: @app.ApplicationDate.ToString("dd MMM yyyy")</span>
+                                <h5 class="fw-bold mb-0">
+                                    <a asp-controller="JobPosting" asp-action="Details" asp-route-id="@app.JobPostingId" class="text-decoration-none text-dark">
+                                        @(app.JobPosting?.Title ?? "Job Posting")
+                                    </a>
+                                </h5>
+                                <small class="text-muted"><i class="bi bi-building me-1"></i> @(app.JobPosting?.EmployerUser?.Name ?? "Employer")</small>
+                            </div>
+
+                            <div>
+                                @if (app.Status == "Pending")
+                                {
+                                    <span class="badge badge-pending rounded-pill px-3 py-1 fs-6"><i class="bi bi-hourglass-split me-1"></i> Pending</span>
+                                }
+                                else if (app.Status == "Accepted")
+                                {
+                                    <span class="badge badge-accepted rounded-pill px-3 py-1 fs-6"><i class="bi bi-check-circle-fill me-1"></i> Accepted</span>
+                                }
+                                else if (app.Status == "Rejected")
+                                {
+                                    <span class="badge badge-rejected rounded-pill px-3 py-1 fs-6"><i class="bi bi-x-circle-fill me-1"></i> Rejected</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-cancelled rounded-pill px-3 py-1 fs-6">Cancelled</span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="bg-light p-3 rounded-3 mb-3">
+                            <div class="d-flex justify-content-between text-muted small mb-1">
+                                <span>Requested Rate: <strong class="text-dark">₹@app.ExpectedDailyWage.ToString("N0") / day</strong></span>
+                                <span>Location: <strong class="text-dark">@(app.JobPosting?.Location ?? "N/A")</strong></span>
+                            </div>
+                            @if (!string.IsNullOrEmpty(app.CoverNote))
+                            {
+                                <p class="text-secondary small mb-0 mt-2 fst-italic">"@app.CoverNote"</p>
+                            }
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(app.EmployerComments))
+                        {
+                            <div class="alert alert-info py-2 px-3 mb-3 rounded-3 border-0 small">
+                                <strong>Employer Note:</strong> @app.EmployerComments
+                            </div>
+                        }
+
+                        @if (app.Status == "Pending")
+                        {
+                            <div class="text-end mt-auto pt-2 border-top">
+                                <form asp-action="Cancel" asp-route-id="@app.JobApplicationId" method="post" class="d-inline" onsubmit="return confirm('Withdraw application?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                        Withdraw Application
+                                    </button>
+                                </form>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

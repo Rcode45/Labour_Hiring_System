@@ -1,0 +1,70 @@
+@model LabourHiringSystem.ViewModels.JobApplicationViewModel
+
+@{
+    ViewData["Title"] = "Apply for Job - " + Model.JobTitle;
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm p-4">
+                <div class="d-flex align-items-center mb-4 pb-3 border-bottom">
+                    <div class="bg-primary text-white p-3 rounded-circle me-3">
+                        <i class="bi bi-file-earmark-plus fs-3"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0">Submit Job Application</h4>
+                        <p class="text-muted small mb-0">Apply to work for <strong>@Model.EmployerName</strong></p>
+                    </div>
+                </div>
+
+                <!-- Job Summary Banner -->
+                <div class="p-3 bg-light rounded-3 mb-4 border">
+                    <h5 class="fw-bold mb-1 text-primary">@Model.JobTitle</h5>
+                    <div class="d-flex flex-wrap gap-3 text-muted small">
+                        <span><i class="bi bi-tag me-1"></i> @Model.Category</span>
+                        <span><i class="bi bi-geo-alt me-1 text-danger"></i> @Model.Location</span>
+                        <span><i class="bi bi-cash me-1 text-success"></i> Posted Rate: <strong>₹@Model.PostedDailyRate.ToString("N0") / day</strong></span>
+                    </div>
+                </div>
+
+                <form asp-action="Apply" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="JobPostingId" />
+                    <input type="hidden" asp-for="JobTitle" />
+                    <input type="hidden" asp-for="EmployerName" />
+
+                    <div class="mb-3">
+                        <label asp-for="ExpectedDailyWage" class="form-label fw-semibold"></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white text-muted">₹</span>
+                            <input asp-for="ExpectedDailyWage" class="form-control" type="number" step="50" />
+                            <span class="input-group-text bg-white text-muted">/ day</span>
+                        </div>
+                        <small class="text-muted">Specify your requested rate or accept the employer's posted rate.</small>
+                        <span asp-validation-for="ExpectedDailyWage" class="text-danger small d-block"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="CoverNote" class="form-label fw-semibold"></label>
+                        <textarea asp-for="CoverNote" class="form-control" rows="4" placeholder="Mention when you can start, your relevant experience, tools you own, or any notes for the employer..."></textarea>
+                        <span asp-validation-for="CoverNote" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                        <a asp-controller="JobPosting" asp-action="Details" asp-route-id="@Model.JobPostingId" class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary px-4 fw-semibold shadow-sm">
+                            Submit Application <i class="bi bi-send ms-1"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

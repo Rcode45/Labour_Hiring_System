@@ -1,46 +1,201 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - LabourHiringSystem</title>
+    <title>@ViewData["Title"] - Labour Hiring & Workforce Management</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 & Icons -->
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/LabourHiringSystem.styles.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">LabourHiringSystem</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+<body class="d-flex flex-column min-vh-100 bg-light">
+    <header class="sticky-top shadow-sm bg-white">
+        <nav class="navbar navbar-expand-lg navbar-light py-2">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center fw-bold text-primary" asp-controller="Home" asp-action="Index">
+                    <span class="bg-primary text-white rounded-3 px-2 py-1 me-2 shadow-sm fs-5">
+                        <i class="bi bi-person-workspace"></i>
+                    </span>
+                    <span class="brand-text">WorkForce<span class="text-dark">Hub</span></span>
+                </a>
+
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-medium">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house-door me-1"></i> Home
+                            </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link" asp-controller="JobSearch" asp-action="Index">
+                                <i class="bi bi-search me-1"></i> Search Jobs
+                            </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="LabourProfile" asp-action="Index">
+                                <i class="bi bi-people me-1"></i> Browse Workers
+                            </a>
+                        </li>
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            @if (User.IsInRole("Labour"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="JobApplication" asp-action="MyApplications">
+                                        <i class="bi bi-file-earmark-text me-1"></i> My Applications
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="LabourProfile" asp-action="Manage">
+                                        <i class="bi bi-person-vcard me-1"></i> My Profile
+                                    </a>
+                                </li>
+                            }
+                            else if (User.IsInRole("Employer"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="JobPosting" asp-action="MyJobs">
+                                        <i class="bi bi-briefcase me-1"></i> My Job Postings
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-primary fw-semibold" asp-controller="JobPosting" asp-action="Create">
+                                        <i class="bi bi-plus-circle-fill me-1"></i> Post a Job
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="EmployerProfile" asp-action="Manage">
+                                        <i class="bi bi-building me-1"></i> Company Profile
+                                    </a>
+                                </li>
+                            }
+                            else if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-danger fw-semibold" asp-controller="Admin" asp-action="Dashboard">
+                                        <i class="bi bi-speedometer2 me-1"></i> Admin Panel
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Admin" asp-action="Users">
+                                        <i class="bi bi-person-gear me-1"></i> Users
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="JobApplication" asp-action="AllApplications">
+                                        <i class="bi bi-card-checklist me-1"></i> All Applications
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle btn btn-light rounded-pill px-3 py-1 border text-start d-inline-flex align-items-center"
+                                   href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-person-circle fs-5 me-2 text-primary"></i>
+                                    <span>
+                                        <strong class="d-block text-dark lh-1" style="font-size: 0.85rem;">@User.Identity.Name</strong>
+                                        <small class="badge bg-secondary-subtle text-secondary" style="font-size: 0.65rem;">
+                                            @User.FindFirst(ClaimTypes.Role)?.Value
+                                        </small>
+                                    </span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 mt-2" aria-labelledby="userDropdown">
+                                    <li>
+                                        <a class="dropdown-item py-2" asp-controller="Account" asp-action="Profile">
+                                            <i class="bi bi-person me-2 text-primary"></i> Account Settings
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="dropdown-item text-danger py-2">
+                                                <i class="bi bi-box-arrow-right me-2"></i> Logout
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-outline-primary rounded-pill px-4" asp-controller="Account" asp-action="Login">
+                                    <i class="bi bi-box-arrow-in-right me-1"></i> Log In
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-primary rounded-pill px-4 shadow-sm" asp-controller="Account" asp-action="Register">
+                                    Register
+                                </a>
+                            </li>
+                        }
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+
+    <div class="container my-4 flex-grow-1">
+        <!-- Toast / Alert Messages -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm border-0 mb-4" role="alert">
+                <i class="bi bi-check-circle-fill me-2 fs-5 align-middle"></i>
+                <span>@TempData["Success"]</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm border-0 mb-4" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2 fs-5 align-middle"></i>
+                <span>@TempData["Error"]</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <main role="main">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="bg-dark text-light py-4 mt-auto border-top border-secondary">
         <div class="container">
-            &copy; 2026 - LabourHiringSystem - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <div class="row gy-3 align-items-center">
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-1 text-white">WorkForceHub</h5>
+                    <p class="text-muted small mb-0">Labour Hiring & Workforce Management System. Connecting skilled workers with top employers.</p>
+                </div>
+                <div class="col-md-6 text-md-end text-muted small">
+                    <span class="me-3">&copy; 2026 WorkForceHub</span>
+                    <a asp-controller="Home" asp-action="Privacy" class="text-muted text-decoration-none me-3">Privacy</a>
+                    <a asp-controller="JobSearch" asp-action="Index" class="text-muted text-decoration-none">Search Jobs</a>
+                </div>
+            </div>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

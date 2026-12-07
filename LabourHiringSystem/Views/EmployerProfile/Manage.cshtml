@@ -1,0 +1,80 @@
+@model LabourHiringSystem.ViewModels.EmployerProfileViewModel
+
+@{
+    ViewData["Title"] = "Manage Company Profile";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm p-4">
+                <div class="d-flex align-items-center mb-4 pb-3 border-bottom">
+                    <div class="bg-primary text-white p-3 rounded-circle me-3">
+                        <i class="bi bi-building fs-3"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0">Employer Company Profile</h4>
+                        <p class="text-muted small mb-0">Manage your company branding, industry details, and official contact information</p>
+                    </div>
+                </div>
+
+                <form asp-action="Manage" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="EmployerProfileId" />
+                    <input type="hidden" asp-for="UserId" />
+
+                    <div class="mb-3">
+                        <label asp-for="CompanyName" class="form-label fw-semibold"></label>
+                        <input asp-for="CompanyName" class="form-control" placeholder="e.g. Apex Buildcon Ltd." />
+                        <span asp-validation-for="CompanyName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="IndustryType" class="form-label fw-semibold"></label>
+                            <input asp-for="IndustryType" class="form-control" placeholder="e.g. Civil Construction, Facility Management" />
+                            <span asp-validation-for="IndustryType" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Phone" class="form-label fw-semibold">Company Phone</label>
+                            <input asp-for="Phone" class="form-control" placeholder="9876543210" />
+                            <span asp-validation-for="Phone" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-8">
+                            <label asp-for="Address" class="form-label fw-semibold"></label>
+                            <input asp-for="Address" class="form-control" placeholder="Office / Site Address" />
+                            <span asp-validation-for="Address" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="City" class="form-label fw-semibold"></label>
+                            <input asp-for="City" class="form-control" placeholder="City" />
+                            <span asp-validation-for="City" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Description" class="form-label fw-semibold">Company Description / Scope</label>
+                        <textarea asp-for="Description" class="form-control" rows="4" placeholder="Brief overview of your company projects and workforce requirements..."></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-semibold">
+                            Save Company Profile <i class="bi bi-check-circle ms-1"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

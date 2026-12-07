@@ -1,0 +1,149 @@
+@model IEnumerable<LabourHiringSystem.Models.User>
+
+@{
+    ViewData["Title"] = "System Admin Dashboard";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1 text-danger"><i class="bi bi-speedometer2 me-2"></i> System Admin Dashboard</h2>
+            <p class="text-muted mb-0">Platform overview metrics and quick management controls</p>
+        </div>
+        <a asp-action="Users" class="btn btn-primary shadow-sm">
+            <i class="bi bi-person-gear me-1"></i> Manage System Users
+        </a>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm p-3 bg-soft-primary">
+                <div class="d-flex align-items-center">
+                    <div class="bg-primary text-white rounded-3 p-3 me-3">
+                        <i class="bi bi-people fs-3"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted fw-semibold d-block">Total Users</small>
+                        <span class="fs-3 fw-bold text-dark">@ViewBag.TotalUsers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm p-3 bg-soft-success">
+                <div class="d-flex align-items-center">
+                    <div class="bg-success text-white rounded-3 p-3 me-3">
+                        <i class="bi bi-person-badge fs-3"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted fw-semibold d-block">Labourers</small>
+                        <span class="fs-3 fw-bold text-dark">@ViewBag.TotalLabourers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm p-3 bg-soft-warning">
+                <div class="d-flex align-items-center">
+                    <div class="bg-warning text-dark rounded-3 p-3 me-3">
+                        <i class="bi bi-building fs-3"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted fw-semibold d-block">Employers</small>
+                        <span class="fs-3 fw-bold text-dark">@ViewBag.TotalEmployers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm p-3 bg-soft-danger">
+                <div class="d-flex align-items-center">
+                    <div class="bg-danger text-white rounded-3 p-3 me-3">
+                        <i class="bi bi-briefcase fs-3"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted fw-semibold d-block">Total Jobs</small>
+                        <span class="fs-3 fw-bold text-dark">@ViewBag.TotalJobs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Links Row -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 h-100 text-center">
+                <i class="bi bi-people-fill text-primary fs-1 mb-2"></i>
+                <h5 class="fw-bold">User Directory</h5>
+                <p class="text-muted small">View, inspect, or remove accounts across Admin, Employer, and Labourer roles.</p>
+                <a asp-action="Users" class="btn btn-outline-primary rounded-pill mt-auto">Manage Users</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 h-100 text-center">
+                <i class="bi bi-briefcase-fill text-success fs-1 mb-2"></i>
+                <h5 class="fw-bold">Job Listings</h5>
+                <p class="text-muted small">Review all posted job opportunities, edit status, or clean up inactive posts.</p>
+                <a asp-controller="JobPosting" asp-action="Index" class="btn btn-outline-success rounded-pill mt-auto">Browse Job Listings</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 h-100 text-center">
+                <i class="bi bi-card-checklist text-danger fs-1 mb-2"></i>
+                <h5 class="fw-bold">Applications Log</h5>
+                <p class="text-muted small">Inspect job application activity, expected daily rates, and employer feedback.</p>
+                <a asp-controller="JobApplication" asp-action="AllApplications" class="btn btn-outline-danger rounded-pill mt-auto">View Applications Log</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Users Table -->
+    <div class="card border-0 shadow-sm p-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-clock-history me-2 text-primary"></i> Recently Registered Users</h5>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>User Name</th>
+                        <th>Email Address</th>
+                        <th>Role</th>
+                        <th>Phone</th>
+                        <th>Location</th>
+                        <th>Registration Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold text-dark">@user.Name</td>
+                            <td>@user.Email</td>
+                            <td>
+                                @if (user.RoleId == 1)
+                                {
+                                    <span class="badge bg-danger rounded-pill">Admin</span>
+                                }
+                                else if (user.RoleId == 2)
+                                {
+                                    <span class="badge bg-primary rounded-pill">Employer</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success rounded-pill">Labourer</span>
+                                }
+                            </td>
+                            <td>@(user.Phone ?? "-")</td>
+                            <td>@(user.Location ?? "-")</td>
+                            <td class="small text-muted">@user.CreatedAt.ToString("dd MMM yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

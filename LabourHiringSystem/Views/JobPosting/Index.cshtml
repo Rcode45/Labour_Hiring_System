@@ -1,0 +1,90 @@
+@model IEnumerable<LabourHiringSystem.Models.JobPosting>
+
+@{
+    ViewData["Title"] = "All Job Postings";
+}
+
+<div class="container py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="bi bi-briefcase-fill text-primary me-2"></i> Open Job Opportunities</h2>
+            <p class="text-muted mb-0">Browse active work postings from verified employers</p>
+        </div>
+
+        <div class="d-flex gap-2 mt-2 mt-md-0">
+            <a asp-controller="JobSearch" asp-action="Index" class="btn btn-outline-primary">
+                <i class="bi bi-funnel me-1"></i> Advanced Search
+            </a>
+            @if (User.IsInRole("Employer"))
+            {
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="bi bi-plus-circle me-1"></i> Post a Job
+                </a>
+            }
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 bg-white rounded-3 border shadow-sm">
+            <i class="bi bi-journal-x text-muted fs-1 mb-2 d-block"></i>
+            <h5 class="fw-bold">No active job postings found</h5>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var job in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm hover-shadow p-3">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1">
+                                @job.Category
+                            </span>
+                            @if (job.Status == "Open")
+                            {
+                                <span class="badge badge-open rounded-pill px-2 py-1">Open</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-closed rounded-pill px-2 py-1">Closed</span>
+                            }
+                        </div>
+
+                        <h5 class="fw-bold mb-1 text-truncate">
+                            <a asp-action="Details" asp-route-id="@job.JobPostingId" class="text-decoration-none text-dark">
+                                @job.Title
+                            </a>
+                        </h5>
+
+                        <p class="text-muted small mb-2"><i class="bi bi-building me-1"></i> @(job.EmployerUser?.Name ?? "Employer")</p>
+
+                        <div class="mb-3 flex-grow-1">
+                            <p class="text-secondary small mb-2 text-truncate-2" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                                @job.Description
+                            </p>
+
+                            <div class="d-flex flex-wrap gap-2 text-muted small">
+                                <span><i class="bi bi-geo-alt me-1 text-danger"></i> @job.Location</span>
+                                <span><i class="bi bi-clock me-1 text-primary"></i> Exp: @job.RequiredExperience Yrs</span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center pt-2 border-top mt-auto">
+                            <div>
+                                <small class="text-muted d-block">Rate</small>
+                                <span class="fw-bold text-success fs-5">₹@job.DailyRate.ToString("N0")</span>
+                                <small class="text-muted">/day</small>
+                            </div>
+
+                            <a asp-action="Details" asp-route-id="@job.JobPostingId" class="btn btn-sm btn-primary rounded-pill px-3">
+                                View Details <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

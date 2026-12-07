@@ -1,0 +1,154 @@
+@model LabourHiringSystem.ViewModels.JobSearchViewModel
+
+@{
+    ViewData["Title"] = "Search Jobs & Smart Recommendations";
+}
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="text-center mb-4">
+        <h2 class="fw-bold mb-2"><i class="bi bi-search-heart text-primary me-2"></i> Find Your Next Work Opportunity</h2>
+        <p class="text-muted">Filter by skill trade, location city, pay rate, and experience level</p>
+    </div>
+
+    <!-- Search Bar & Filters -->
+    <div class="card border-0 shadow-sm p-4 mb-4 bg-white">
+        <form method="get" asp-action="Index">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold small text-muted">Keyword / Title / Skill</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+                        <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-control" placeholder="e.g. Masonry, Electrician..." />
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold small text-muted">Trade Category</label>
+                    <select name="category" class="form-select">
+                        <option value="">All Categories</option>
+                        @foreach (var cat in Model.AvailableCategories)
+                        {
+                            <option value="@cat" selected="@(Model.Category == cat)">@cat</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold small text-muted">City / Location</label>
+                    <select name="location" class="form-select">
+                        <option value="">All Cities</option>
+                        @foreach (var loc in Model.AvailableLocations)
+                        {
+                            <option value="@loc" selected="@(Model.Location == loc)">@loc</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold small text-muted">Max Pay Rate (₹/day)</label>
+                    <input type="number" name="maxDailyRate" value="@Model.MaxDailyRate" class="form-control" placeholder="e.g. 1000" />
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-3 pt-3 border-top">
+                <a asp-action="Index" class="btn btn-outline-secondary">Reset Filters</a>
+                <button type="submit" class="btn btn-primary px-4 fw-semibold shadow-sm">
+                    Search Jobs <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Smart Recommendations Section for Labour User -->
+    @if (Model.CurrentLabourProfile != null && Model.RecommendedJobs.Any())
+    {
+        <div class="card border-primary border-2 shadow-sm p-4 mb-4 bg-soft-primary">
+            <div class="d-flex align-items-center mb-3">
+                <span class="bg-primary text-white rounded-circle p-2 me-2 d-inline-flex"><i class="bi bi-stars fs-5"></i></span>
+                <div>
+                    <h5 class="fw-bold mb-0 text-primary">Recommended Jobs For You</h5>
+                    <small class="text-muted">Matched based on your profile skills (<strong>@Model.CurrentLabourProfile.Skills</strong>) and city (<strong>@Model.CurrentLabourProfile.City</strong>)</small>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                @foreach (var rec in Model.RecommendedJobs)
+                {
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm p-3 bg-white h-100">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1">
+                                    <i class="bi bi-patch-check-fill me-1"></i> Match
+                                </span>
+                                <span class="fw-bold text-success">₹@rec.DailyRate.ToString("N0") / day</span>
+                            </div>
+                            <h6 class="fw-bold mb-1">
+                                <a asp-controller="JobPosting" asp-action="Details" asp-route-id="@rec.JobPostingId" class="text-decoration-none text-dark">
+                                    @rec.Title
+                                </a>
+                            </h6>
+                            <p class="text-muted small mb-2"><i class="bi bi-geo-alt text-danger me-1"></i> @rec.Location | Req Exp: @rec.RequiredExperience Yrs</p>
+                            <div class="text-end mt-auto pt-2 border-top">
+                                <a asp-controller="JobPosting" asp-action="Details" asp-route-id="@rec.JobPostingId" class="btn btn-sm btn-primary rounded-pill px-3">
+                                    Apply Now <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- Search Results Section -->
+    <h4 class="fw-bold mb-3"><i class="bi bi-list-stars text-primary me-2"></i> All Matching Jobs (@Model.JobPostings.Count)</h4>
+
+    @if (!Model.JobPostings.Any())
+    {
+        <div class="text-center py-5 bg-white rounded-3 border shadow-sm">
+            <i class="bi bi-search-heart text-muted fs-1 mb-2 d-block"></i>
+            <h5 class="fw-bold">No jobs match your search criteria</h5>
+            <p class="text-muted">Try removing some filters or searching for general keywords.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var job in Model.JobPostings)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm hover-shadow p-3">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1">
+                                @job.Category
+                            </span>
+                            <span class="fw-bold text-success fs-5">₹@job.DailyRate.ToString("N0") <small class="text-muted fs-6">/day</small></span>
+                        </div>
+
+                        <h5 class="fw-bold mb-1 text-truncate">
+                            <a asp-controller="JobPosting" asp-action="Details" asp-route-id="@job.JobPostingId" class="text-decoration-none text-dark">
+                                @job.Title
+                            </a>
+                        </h5>
+
+                        <p class="text-muted small mb-2"><i class="bi bi-building me-1"></i> @(job.EmployerUser?.Name ?? "Employer")</p>
+
+                        <div class="mb-3 flex-grow-1">
+                            <div class="d-flex gap-3 text-muted small">
+                                <span><i class="bi bi-geo-alt me-1 text-danger"></i> @job.Location</span>
+                                <span><i class="bi bi-award me-1 text-primary"></i> Req: @job.RequiredExperience Yrs</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-top mt-auto text-end">
+                            <a asp-controller="JobPosting" asp-action="Details" asp-route-id="@job.JobPostingId" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                View Details & Apply <i class="bi bi-chevron-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

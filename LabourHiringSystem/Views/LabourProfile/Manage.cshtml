@@ -1,0 +1,98 @@
+@model LabourHiringSystem.ViewModels.LabourProfileViewModel
+
+@{
+    ViewData["Title"] = "Manage Labour Profile";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm p-4">
+                <div class="d-flex align-items-center mb-4 pb-3 border-bottom">
+                    <div class="bg-primary text-white p-3 rounded-circle me-3">
+                        <i class="bi bi-person-vcard fs-3"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0">Labour Profile Management</h4>
+                        <p class="text-muted small mb-0">Update your trade skills, expected daily wage, experience, and availability status</p>
+                    </div>
+                </div>
+
+                <form asp-action="Manage" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="LabourProfileId" />
+                    <input type="hidden" asp-for="UserId" />
+
+                    <div class="mb-3">
+                        <label asp-for="Skills" class="form-label fw-semibold"></label>
+                        <input asp-for="Skills" class="form-control" placeholder="e.g. Masonry, Plumbing, Tile Fixing, Painting" />
+                        <small class="text-muted d-block mt-1">Separate multiple skills with commas. Employers use this to search and recommend jobs.</small>
+                        <span asp-validation-for="Skills" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="ExperienceYears" class="form-label fw-semibold"></label>
+                            <div class="input-group">
+                                <input asp-for="ExperienceYears" class="form-control" type="number" min="0" max="50" />
+                                <span class="input-group-text bg-white text-muted">Years</span>
+                            </div>
+                            <span asp-validation-for="ExperienceYears" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="ExpectedDailyWage" class="form-label fw-semibold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white text-muted">₹</span>
+                                <input asp-for="ExpectedDailyWage" class="form-control" type="number" step="50" placeholder="800" />
+                                <span class="input-group-text bg-white text-muted">/ day</span>
+                            </div>
+                            <span asp-validation-for="ExpectedDailyWage" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="City" class="form-label fw-semibold">Location / City</label>
+                            <input asp-for="City" class="form-control" placeholder="e.g. Ahmedabad, Vadodara, Surat" />
+                            <span asp-validation-for="City" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Phone" class="form-label fw-semibold">Contact Phone</label>
+                            <input asp-for="Phone" class="form-control" placeholder="9876543210" />
+                            <span asp-validation-for="Phone" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="AvailabilityStatus" class="form-label fw-semibold"></label>
+                        <select asp-for="AvailabilityStatus" class="form-select">
+                            <option value="Available">Available (Ready to work immediately)</option>
+                            <option value="Looking for Work">Looking for Work</option>
+                            <option value="Busy">Busy (Currently assigned on a job)</option>
+                        </select>
+                        <span asp-validation-for="AvailabilityStatus" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Bio" class="form-label fw-semibold">Bio / Summary of Experience</label>
+                        <textarea asp-for="Bio" class="form-control" rows="4" placeholder="Describe your specialized work experience, certifications, tool ownership, or preferences..."></textarea>
+                        <span asp-validation-for="Bio" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-semibold">
+                            Save Profile <i class="bi bi-check-circle ms-1"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

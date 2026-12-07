@@ -1,8 +1,177 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Labour Hiring & Workforce Management System";
+    var recentJobs = ViewBag.RecentJobs as List<LabourHiringSystem.Models.JobPosting> ?? new List<LabourHiringSystem.Models.JobPosting>();
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<!-- Hero Banner -->
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5 text-white hero-gradient p-4 p-md-5">
+    <div class="row align-items-center py-3">
+        <div class="col-lg-7 mb-4 mb-lg-0">
+            <span class="badge bg-white text-primary rounded-pill px-3 py-2 fw-semibold mb-3">
+                <i class="bi bi-shield-check text-success me-1"></i> Modules 1–6 Complete Solution
+            </span>
+            <h1 class="display-5 fw-bold mb-3 lh-sm">
+                Connecting Skilled Workers with Local Employers
+            </h1>
+            <p class="fs-5 opacity-90 mb-4 fw-normal">
+                Post job listings, manage worker profiles, perform smart skill-matched job search, and process applications seamlessly.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+                <a asp-controller="JobSearch" asp-action="Index" class="btn btn-light text-primary btn-lg rounded-pill px-4 fw-semibold shadow-sm">
+                    <i class="bi bi-search me-1"></i> Search Jobs
+                </a>
+                <a asp-controller="LabourProfile" asp-action="Index" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-semibold">
+                    <i class="bi bi-people me-1"></i> Browse Workers
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-5 text-center">
+            <div class="bg-white text-dark rounded-4 p-4 shadow-lg text-start">
+                <h5 class="fw-bold mb-3"><i class="bi bi-lightning-charge-fill text-warning me-2"></i> Quick Role Portal</h5>
+                
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <div class="p-3 bg-light rounded-3 mb-3 border">
+                        <small class="text-muted d-block">Logged in as:</small>
+                        <h6 class="fw-bold text-primary mb-1">@User.Identity.Name</h6>
+                        <span class="badge bg-primary rounded-pill">@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value Role</span>
+                    </div>
+
+                    @if (User.IsInRole("Labour"))
+                    {
+                        <div class="d-grid gap-2">
+                            <a asp-controller="JobSearch" asp-action="Index" class="btn btn-primary rounded-3">
+                                <i class="bi bi-stars me-1"></i> View Recommended Jobs
+                            </a>
+                            <a asp-controller="JobApplication" asp-action="MyApplications" class="btn btn-outline-primary rounded-3">
+                                <i class="bi bi-file-earmark-check me-1"></i> My Applications (@(ViewBag.MyApplicationsCount ?? 0))
+                            </a>
+                        </div>
+                    }
+                    else if (User.IsInRole("Employer"))
+                    {
+                        <div class="d-grid gap-2">
+                            <a asp-controller="JobPosting" asp-action="Create" class="btn btn-primary rounded-3">
+                                <i class="bi bi-plus-circle me-1"></i> Post a New Job
+                            </a>
+                            <a asp-controller="JobPosting" asp-action="MyJobs" class="btn btn-outline-primary rounded-3">
+                                <i class="bi bi-briefcase me-1"></i> My Job Postings (@(ViewBag.MyJobsCount ?? 0))
+                            </a>
+                        </div>
+                    }
+                    else if (User.IsInRole("Admin"))
+                    {
+                        <div class="d-grid gap-2">
+                            <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-danger rounded-3">
+                                <i class="bi bi-speedometer2 me-1"></i> Admin Dashboard
+                            </a>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted small mb-3">Log in with existing demo accounts or create a new user profile.</p>
+                    <div class="d-grid gap-2 mb-3">
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-primary rounded-3 fw-semibold">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Log In to Workspace
+                        </a>
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-secondary rounded-3">
+                            Create New Account
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Metrics Bar -->
+<div class="row g-4 mb-5 text-center">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4 bg-white hover-shadow">
+            <h2 class="display-6 fw-bold text-primary mb-1">@ViewBag.TotalJobsCount</h2>
+            <p class="text-muted fw-semibold mb-0"><i class="bi bi-briefcase me-1"></i> Active Job Postings</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4 bg-white hover-shadow">
+            <h2 class="display-6 fw-bold text-success mb-1">@ViewBag.TotalLabourCount</h2>
+            <p class="text-muted fw-semibold mb-0"><i class="bi bi-person-badge me-1"></i> Registered Skilled Labourers</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4 bg-white hover-shadow">
+            <h2 class="display-6 fw-bold text-warning mb-1">@ViewBag.TotalEmployerCount</h2>
+            <p class="text-muted fw-semibold mb-0"><i class="bi bi-building me-1"></i> Verified Employer Organizations</p>
+        </div>
+    </div>
+</div>
+
+<!-- Popular Categories -->
+<div class="mb-5">
+    <h3 class="fw-bold mb-3"><i class="bi bi-tools text-primary me-2"></i> Popular Skilled Trades</h3>
+    <div class="row g-3">
+        <div class="col-6 col-md-3">
+            <a asp-controller="JobSearch" asp-action="Index" asp-route-category="Masonry" class="card border-0 shadow-sm p-3 text-decoration-none text-dark hover-shadow text-center bg-white">
+                <i class="bi bi-bricks text-danger fs-2 mb-2"></i>
+                <h6 class="fw-bold mb-0">Masonry & Concrete</h6>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a asp-controller="JobSearch" asp-action="Index" asp-route-category="Electrical" class="card border-0 shadow-sm p-3 text-decoration-none text-dark hover-shadow text-center bg-white">
+                <i class="bi bi-lightning-charge text-warning fs-2 mb-2"></i>
+                <h6 class="fw-bold mb-0">Electrical & Wiring</h6>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a asp-controller="JobSearch" asp-action="Index" asp-route-category="Plumbing" class="card border-0 shadow-sm p-3 text-decoration-none text-dark hover-shadow text-center bg-white">
+                <i class="bi bi-water text-info fs-2 mb-2"></i>
+                <h6 class="fw-bold mb-0">Plumbing & Fitting</h6>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a asp-controller="JobSearch" asp-action="Index" asp-route-category="Painting" class="card border-0 shadow-sm p-3 text-decoration-none text-dark hover-shadow text-center bg-white">
+                <i class="bi bi-paint-bucket text-success fs-2 mb-2"></i>
+                <h6 class="fw-bold mb-0">Painting & Finishing</h6>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Job Postings -->
+<div class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0"><i class="bi bi-clock-history text-primary me-2"></i> Recent Job Postings</h3>
+        <a asp-controller="JobSearch" asp-action="Index" class="btn btn-link text-primary text-decoration-none fw-semibold">
+            View All Jobs <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var job in recentJobs)
+        {
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm hover-shadow p-3 bg-white">
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 mb-2 align-self-start">
+                        @job.Category
+                    </span>
+                    <h6 class="fw-bold text-truncate mb-1">
+                        <a asp-controller="JobPosting" asp-action="Details" asp-route-id="@job.JobPostingId" class="text-decoration-none text-dark">
+                            @job.Title
+                        </a>
+                    </h6>
+                    <small class="text-muted d-block mb-2"><i class="bi bi-geo-alt text-danger me-1"></i> @job.Location</small>
+                    
+                    <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                        <span class="fw-bold text-success">₹@job.DailyRate.ToString("N0") <small class="text-muted fw-normal">/day</small></span>
+                        <a asp-controller="JobPosting" asp-action="Details" asp-route-id="@job.JobPostingId" class="btn btn-sm btn-outline-primary rounded-pill">
+                            Apply
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
 </div>

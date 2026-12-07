@@ -1,0 +1,101 @@
+@model LabourHiringSystem.ViewModels.JobPostingViewModel
+
+@{
+    ViewData["Title"] = "Post New Job";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm p-4">
+                <div class="d-flex align-items-center mb-4 pb-3 border-bottom">
+                    <div class="bg-primary text-white p-3 rounded-circle me-3">
+                        <i class="bi bi-briefcase fs-3"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0">Post a New Job Opportunity</h4>
+                        <p class="text-muted small mb-0">Specify job details, required skills, and daily pay rate for workers</p>
+                    </div>
+                </div>
+
+                <form asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label fw-semibold">Job Title</label>
+                        <input asp-for="Title" class="form-control" placeholder="e.g. Senior Mason & Bricklayer Needed" />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Category" class="form-label fw-semibold">Job Category / Trade</label>
+                            <select asp-for="Category" class="form-select">
+                                <option value="">-- Select Category --</option>
+                                <option value="Masonry">Masonry & Concrete</option>
+                                <option value="Plumbing">Plumbing & Pipe Fitting</option>
+                                <option value="Electrical">Electrical & Wiring</option>
+                                <option value="Carpentry">Carpentry & Woodwork</option>
+                                <option value="Painting">Painting & Decorating</option>
+                                <option value="Tile Fixing">Tile & Flooring</option>
+                                <option value="Roofing">Roofing & Framing</option>
+                                <option value="General Labour">General Construction Labour</option>
+                            </select>
+                            <span asp-validation-for="Category" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Location" class="form-label fw-semibold">City / Site Location</label>
+                            <input asp-for="Location" class="form-control" placeholder="e.g. Ahmedabad" />
+                            <span asp-validation-for="Location" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="DailyRate" class="form-label fw-semibold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white text-muted">₹</span>
+                                <input asp-for="DailyRate" class="form-control" type="number" step="50" placeholder="850" />
+                                <span class="input-group-text bg-white text-muted">/ day</span>
+                            </div>
+                            <span asp-validation-for="DailyRate" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="RequiredExperience" class="form-label fw-semibold"></label>
+                            <div class="input-group">
+                                <input asp-for="RequiredExperience" class="form-control" type="number" min="0" max="40" placeholder="2" />
+                                <span class="input-group-text bg-white text-muted">Years</span>
+                            </div>
+                            <span asp-validation-for="RequiredExperience" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="RequiredSkills" class="form-label fw-semibold"></label>
+                        <input asp-for="RequiredSkills" class="form-control" placeholder="e.g. Masonry, Brickwork, Plastering" />
+                        <span asp-validation-for="RequiredSkills" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Description" class="form-label fw-semibold">Detailed Job Description & Requirements</label>
+                        <textarea asp-for="Description" class="form-control" rows="4" placeholder="Describe the job duties, site location details, tools provided, working hours, etc..."></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-action="MyJobs" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-semibold shadow-sm">
+                            Publish Job Posting <i class="bi bi-send ms-1"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

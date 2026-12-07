@@ -1,0 +1,118 @@
+@model IEnumerable<LabourHiringSystem.Models.LabourProfile>
+
+@{
+    ViewData["Title"] = "Browse Skilled Workers";
+}
+
+<div class="container py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="bi bi-people-fill text-primary me-2"></i> Browse Skilled Workers</h2>
+            <p class="text-muted mb-0">Discover experienced labourers, masons, electricians, plumbers, and craftsmen</p>
+        </div>
+        @if (User.IsInRole("Labour"))
+        {
+            <a asp-action="Manage" class="btn btn-outline-primary mt-2 mt-md-0">
+                <i class="bi bi-person-vcard me-1"></i> Edit My Profile
+            </a>
+        }
+    </div>
+
+    <!-- Search & Filter Card -->
+    <div class="card border-0 shadow-sm p-3 mb-4 bg-white">
+        <form method="get" asp-action="Index">
+            <div class="row g-2">
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
+                        <input type="text" name="searchSkill" value="@ViewBag.SearchSkill" class="form-control border-start-0" placeholder="Search by skill (e.g. Masonry, Plumbing)..." />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="city" value="@ViewBag.City" class="form-control" placeholder="City / Location..." />
+                </div>
+                <div class="col-md-2">
+                    <select name="status" class="form-select">
+                        <option value="">All Statuses</option>
+                        <option value="Available" selected="@(ViewBag.Status == "Available")">Available</option>
+                        <option value="Looking for Work" selected="@(ViewBag.Status == "Looking for Work")">Looking for Work</option>
+                        <option value="Busy" selected="@(ViewBag.Status == "Busy")">Busy</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex gap-1">
+                    <button type="submit" class="btn btn-primary w-100"><i class="bi bi-funnel me-1"></i> Filter</button>
+                    <a asp-action="Index" class="btn btn-light border"><i class="bi bi-x-circle"></i></a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Worker Cards Grid -->
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 bg-white rounded-3 border shadow-sm">
+            <i class="bi bi-person-exclamation text-muted fs-1 mb-2 d-block"></i>
+            <h5 class="fw-bold">No workers found</h5>
+            <p class="text-muted">Try adjusting your skill or location search criteria.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var worker in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm hover-shadow p-3">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3 shadow-sm" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            <div class="overflow-hidden">
+                                <h5 class="fw-bold mb-0 text-truncate">@(worker.User?.Name ?? "Worker")</h5>
+                                <small class="text-muted"><i class="bi bi-geo-alt me-1 text-danger"></i> @worker.City</small>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-light text-dark border">@worker.ExperienceYears Yrs Experience</span>
+                                <span class="fw-bold text-success">₹@worker.ExpectedDailyWage.ToString("N0") / day</span>
+                            </div>
+
+                            <div class="mb-2">
+                                <small class="text-muted d-block mb-1">Skills:</small>
+                                @if (!string.IsNullOrEmpty(worker.Skills))
+                                {
+                                    var skills = worker.Skills.Split(new[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
+                                    foreach (var skill in skills.Take(3))
+                                    {
+                                        <span class="skill-tag">@skill.Trim()</span>
+                                    }
+                                    if (skills.Length > 3)
+                                    {
+                                        <span class="skill-tag">+@(skills.Length - 3) more</span>
+                                    }
+                                }
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center pt-2 border-top mt-auto">
+                            @if (worker.AvailabilityStatus == "Available")
+                            {
+                                <span class="badge badge-open rounded-pill"><i class="bi bi-dot"></i> Available</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-closed rounded-pill">@worker.AvailabilityStatus</span>
+                            }
+
+                            <a asp-action="Details" asp-route-id="@worker.LabourProfileId" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                View Profile <i class="bi bi-chevron-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

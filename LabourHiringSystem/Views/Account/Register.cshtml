@@ -1,33 +1,86 @@
 @model LabourHiringSystem.ViewModels.RegisterViewModel
 
-<h2>Register</h2>
+@{
+    ViewData["Title"] = "Register Account";
+}
 
-<form asp-action="Register" method="post">
+<div class="row justify-content-center py-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-4">
+            <div class="text-center mb-4">
+                <div class="bg-success text-white d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow" style="width: 60px; height: 60px;">
+                    <i class="bi bi-person-plus fs-3"></i>
+                </div>
+                <h3 class="fw-bold">Create an Account</h3>
+                <p class="text-muted small">Join WorkForceHub as a Labourer worker or Job Employer</p>
+            </div>
 
-    <div>
-        <label>Name</label>
-        <input asp-for="Name" />
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+            <form asp-action="Register" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label fw-semibold">Full Name / Company Name</label>
+                    <input asp-for="Name" class="form-control" placeholder="e.g. Ramesh Kumar or Apex Infra" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold">Email Address</label>
+                    <input asp-for="Email" class="form-control" placeholder="name@example.com" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Password" class="form-label fw-semibold">Password</label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="ConfirmPassword" class="form-label fw-semibold">Confirm Password</label>
+                        <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="••••••••" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="RoleId" class="form-label fw-semibold">Select Account Role</label>
+                    <select asp-for="RoleId" class="form-select fs-6">
+                        <option value="">-- Choose Account Type --</option>
+                        <option value="3">Labour / Worker (Looking for jobs)</option>
+                        <option value="2">Employer / Job Provider (Hiring workers)</option>
+                        <option value="1">Admin</option>
+                    </select>
+                    <span asp-validation-for="RoleId" class="text-danger small"></span>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label asp-for="Phone" class="form-label fw-semibold">Phone Number</label>
+                        <input asp-for="Phone" class="form-control" placeholder="9876543210" />
+                        <span asp-validation-for="Phone" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Location" class="form-label fw-semibold">City / Location</label>
+                        <input asp-for="Location" class="form-control" placeholder="e.g. Ahmedabad" />
+                        <span asp-validation-for="Location" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100 py-2.5 rounded-3 fw-semibold shadow-sm mb-3">
+                    Complete Registration <i class="bi bi-check-lg ms-1"></i>
+                </button>
+            </form>
+
+            <div class="text-center">
+                <p class="text-muted small mb-0">Already registered? <a asp-action="Login" class="fw-semibold text-primary">Log in here</a></p>
+            </div>
+        </div>
     </div>
+</div>
 
-    <div>
-        <label>Email</label>
-        <input asp-for="Email" />
-    </div>
-
-    <div>
-        <label>Password</label>
-        <input asp-for="Password" type="password" />
-    </div>
-
-    <div>
-        <label>Role</label>
-        <select asp-for="RoleId">
-            <option value="1">Admin</option>
-            <option value="2">Employer</option>
-            <option value="3">Labour</option>
-        </select>
-    </div>
-
-    <button type="submit">Register</button>
-
-</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
